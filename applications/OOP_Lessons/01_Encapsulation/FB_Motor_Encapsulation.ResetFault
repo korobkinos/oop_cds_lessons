@@ -1,0 +1,13 @@
+METHOD ResetFault : BOOL
+(*
+    Сброс аварии сделан отдельным методом, чтобы внешний код не мог просто
+    присвоить Fault := FALSE и обойти правила объекта.
+*)
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+command := E_MotorCommand.Reset;
+reset_request := TRUE;
+ResetFault := TRUE;

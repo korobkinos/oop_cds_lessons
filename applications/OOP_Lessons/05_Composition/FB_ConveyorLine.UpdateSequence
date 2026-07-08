@@ -1,0 +1,53 @@
+METHOD PRIVATE UpdateSequence : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+IF FaultIn THEN
+    Mode := E_LineMode.Fault;
+END_IF
+
+IF ResetCmd AND NOT FaultIn THEN
+    Mode := E_LineMode.Stopped;
+END_IF
+
+CASE Mode OF
+    E_LineMode.Stopped:
+        stop_motor := TRUE;
+        close_valve := TRUE;
+
+        IF Enable AND StartCmd THEN
+            Mode := E_LineMode.Starting;
+        END_IF
+
+    E_LineMode.Starting:
+        open_valve := TRUE;
+
+        IF valve.IsOpen THEN
+            start_motor := TRUE;
+            Mode := E_LineMode.Running;
+        END_IF
+
+    E_LineMode.Running:
+        open_valve := TRUE;
+        start_motor := TRUE;
+
+        IF StopCmd OR NOT Enable THEN
+            Mode := E_LineMode.Stopping;
+        END_IF
+
+    E_LineMode.Stopping:
+        stop_motor := TRUE;
+        close_valve := TRUE;
+
+        IF NOT motor.Running AND valve.IsClosed THEN
+            Mode := E_LineMode.Stopped;
+        END_IF
+
+    E_LineMode.Fault:
+        stop_motor := TRUE;
+        close_valve := TRUE;
+END_CASE
+
+UpdateSequence := TRUE;

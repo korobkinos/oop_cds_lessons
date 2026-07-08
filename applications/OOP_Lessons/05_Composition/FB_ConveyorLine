@@ -1,0 +1,55 @@
+FUNCTION_BLOCK FB_ConveyorLine
+(*
+    Урок 05. Композиция.
+
+    Композиция означает: крупный объект владеет другими объектами и строит
+    поведение из их совместной работы. FB_ConveyorLine содержит motor и valve.
+
+    Это отличается от наследования. Линия не является мотором и не является
+    клапаном, поэтому EXTENDS здесь не нужен. Линия состоит из мотора и клапана.
+*)
+VAR_INPUT
+    Enable   : BOOL := TRUE;
+    StartCmd : BOOL;
+    StopCmd  : BOOL;
+    ResetCmd : BOOL;
+    FaultIn  : BOOL;
+END_VAR
+VAR_OUTPUT
+    Mode         : E_LineMode;
+    MotorRunning : BOOL;
+    ValveOpen    : BOOL;
+END_VAR
+VAR
+    motor : FB_LineMotor;
+    valve : FB_LineValve;
+
+    start_motor : BOOL;
+    stop_motor  : BOOL;
+    open_valve  : BOOL;
+    close_valve : BOOL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+UpdateSequence();
+
+motor(
+    Enable := Enable AND (Mode <> E_LineMode.Fault),
+    Start := start_motor,
+    Stop := stop_motor
+);
+
+valve(
+    Enable := Enable AND (Mode <> E_LineMode.Fault),
+    Open := open_valve,
+    Close := close_valve
+);
+
+MotorRunning := motor.Running;
+ValveOpen := valve.IsOpen;
+
+start_motor := FALSE;
+stop_motor := FALSE;
+open_valve := FALSE;
+close_valve := FALSE;

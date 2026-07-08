@@ -1,0 +1,13 @@
+FUNCTION_BLOCK FB_LimiterFilter EXTENDS FB_AnalogProcessorBase
+(*
+    Второй потомок того же базового класса.
+    Его Calculate не фильтрует, а ограничивает сигнал диапазоном MinValue..MaxValue.
+*)
+VAR_INPUT
+    MinValue : REAL := 0.0;
+    MaxValue : REAL := 100.0;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+SUPER^();

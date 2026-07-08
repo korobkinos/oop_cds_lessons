@@ -1,0 +1,17 @@
+METHOD Cyclic : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+CASE command OF
+    1:
+        open_state := TRUE;
+        closed_state := FALSE;
+    2:
+        open_state := FALSE;
+        closed_state := TRUE;
+END_CASE
+
+command := 0;
+Cyclic := TRUE;

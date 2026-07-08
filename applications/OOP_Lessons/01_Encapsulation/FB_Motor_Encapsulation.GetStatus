@@ -1,0 +1,11 @@
+METHOD GetStatus : ST_MotorStatus
+(*
+    Метод чтения состояния возвращает копию структуры.
+    Внешний код может читать состояние, но не получает прямой доступ к VAR.
+*)
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+GetStatus := status;

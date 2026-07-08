@@ -1,0 +1,18 @@
+FUNCTION_BLOCK FB_PolyValve IMPLEMENTS I_ProcessUnit
+(*
+    Реализация того же интерфейса для клапана.
+    Метод SetCommand принимает те же команды, но смысл внутри другой:
+    1 - открыть, 2 - закрыть.
+*)
+VAR_INPUT
+    Name : STRING(30) := 'VALVE';
+END_VAR
+VAR
+    command : WORD;
+    open_state : BOOL;
+    closed_state : BOOL := TRUE;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+Cyclic();

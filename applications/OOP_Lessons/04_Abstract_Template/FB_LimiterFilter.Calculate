@@ -1,0 +1,15 @@
+METHOD Calculate : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+IF raw_value < MinValue THEN
+    calc_value := MinValue;
+ELSIF raw_value > MaxValue THEN
+    calc_value := MaxValue;
+ELSE
+    calc_value := raw_value;
+END_IF
+
+Calculate := TRUE;

@@ -1,0 +1,25 @@
+METHOD GetState : DWORD
+(*
+    Единое кодирование состояния для всех потомков.
+    bit0 - Enable, bit1 - Ready, bit2 - Fault, старшие биты - код аварии.
+*)
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+GetState := 0;
+
+IF protected_enable THEN
+    GetState := GetState OR DWORD#16#00000001;
+END_IF
+
+IF protected_enable AND NOT protected_fault THEN
+    GetState := GetState OR DWORD#16#00000002;
+END_IF
+
+IF protected_fault THEN
+    GetState := GetState OR DWORD#16#00000004;
+END_IF
+
+GetState := GetState OR SHL(WORD_TO_DWORD(protected_fault_code), 16);

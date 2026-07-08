@@ -1,0 +1,21 @@
+METHOD SetSpeed : BOOL
+(*
+    Скорость записывается только через метод.
+    Метод ограничивает диапазон 0..100 %, поэтому внутри объекта не появится
+    некорректное значение.
+*)
+VAR_INPUT
+    Percent : REAL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+IF Percent < 0.0 THEN
+    speed_setpoint := 0.0;
+ELSIF Percent > 100.0 THEN
+    speed_setpoint := 100.0;
+ELSE
+    speed_setpoint := Percent;
+END_IF
+
+SetSpeed := TRUE;

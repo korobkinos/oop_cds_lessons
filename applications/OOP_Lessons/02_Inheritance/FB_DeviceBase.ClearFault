@@ -1,0 +1,9 @@
+METHOD ClearFault : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+protected_fault := FALSE;
+protected_fault_code := 0;
+ClearFault := TRUE;

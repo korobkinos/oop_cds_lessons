@@ -1,0 +1,17 @@
+METHOD Cyclic : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+CASE command OF
+    1:
+        running := TRUE;
+        speed := 100.0;
+    2:
+        running := FALSE;
+        speed := 0.0;
+END_CASE
+
+command := 0;
+Cyclic := TRUE;

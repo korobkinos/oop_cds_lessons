@@ -1,0 +1,43 @@
+FUNCTION_BLOCK FB_MotorDevice EXTENDS FB_DeviceBase
+(*
+    Потомок расширяет базовый FB. Он не объявляет Fault/Ready повторно,
+    а использует унаследованные поля и методы.
+*)
+VAR_INPUT
+    CommandStart  : BOOL;
+    CommandStop   : BOOL;
+    SpeedSetpoint : REAL := 50.0;
+END_VAR
+VAR_OUTPUT
+    Running      : BOOL;
+    SpeedPercent : REAL;
+END_VAR
+VAR_PROTECTED
+    limited_speed : REAL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+SUPER^();
+
+IF SpeedSetpoint < 0.0 THEN
+    limited_speed := 0.0;
+ELSIF SpeedSetpoint > 100.0 THEN
+    limited_speed := 100.0;
+ELSE
+    limited_speed := SpeedSetpoint;
+END_IF
+
+IF NOT Ready THEN
+    Running := FALSE;
+ELSIF CommandStop THEN
+    Running := FALSE;
+ELSIF CommandStart THEN
+    Running := TRUE;
+END_IF
+
+IF Running THEN
+    SpeedPercent := limited_speed;
+ELSE
+    SpeedPercent := 0.0;
+END_IF

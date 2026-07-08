@@ -1,0 +1,23 @@
+FUNCTION_BLOCK FB_LineValve
+(*
+    Еще один внутренний объект для композиции.
+*)
+VAR_INPUT
+    Enable : BOOL := TRUE;
+    Open   : BOOL;
+    Close  : BOOL;
+END_VAR
+VAR_OUTPUT
+    IsOpen   : BOOL;
+    IsClosed : BOOL := TRUE;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+IF NOT Enable OR Close THEN
+    IsOpen := FALSE;
+    IsClosed := TRUE;
+ELSIF Open THEN
+    IsOpen := TRUE;
+    IsClosed := FALSE;
+END_IF

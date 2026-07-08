@@ -1,0 +1,22 @@
+METHOD Calculate : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+IF Alpha < 0.0 THEN
+    alpha_limited := 0.0;
+ELSIF Alpha > 1.0 THEN
+    alpha_limited := 1.0;
+ELSE
+    alpha_limited := Alpha;
+END_IF
+
+IF NOT initialized THEN
+    calc_value := raw_value;
+    initialized := TRUE;
+ELSE
+    calc_value := calc_value + alpha_limited * (raw_value - calc_value);
+END_IF
+
+Calculate := TRUE;

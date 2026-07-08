@@ -1,0 +1,13 @@
+METHOD GetState : DWORD
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+GetState := 0;
+
+IF running THEN
+    GetState := GetState OR DWORD#16#00000001;
+END_IF
+
+GetState := GetState OR SHL(REAL_TO_DWORD(speed), 8);

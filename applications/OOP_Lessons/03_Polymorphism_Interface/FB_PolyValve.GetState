@@ -1,0 +1,15 @@
+METHOD GetState : DWORD
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+GetState := 0;
+
+IF open_state THEN
+    GetState := GetState OR DWORD#16#00000001;
+END_IF
+
+IF closed_state THEN
+    GetState := GetState OR DWORD#16#00000002;
+END_IF

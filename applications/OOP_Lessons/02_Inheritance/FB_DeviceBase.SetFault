@@ -1,0 +1,13 @@
+METHOD SetFault : BOOL
+(*
+    Метод базового класса. Потомки получают его автоматически.
+*)
+VAR_INPUT
+    FaultCode : WORD;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+protected_fault := TRUE;
+protected_fault_code := FaultCode;
+SetFault := TRUE;

@@ -1,0 +1,8 @@
+TYPE E_MotorCommand :
+(
+    None := 0,
+    Start := 1,
+    Stop := 2,
+    Reset := 3
+);
+END_TYPE

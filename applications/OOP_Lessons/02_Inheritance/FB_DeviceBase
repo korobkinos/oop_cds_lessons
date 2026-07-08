@@ -1,0 +1,28 @@
+FUNCTION_BLOCK ABSTRACT FB_DeviceBase
+(*
+    Урок 02. Наследование.
+
+    FB_DeviceBase - абстрактный базовый класс для устройств.
+    Он хранит общие поля Enable/Fault/State и методы SetFault/ClearFault/GetState.
+    Конкретные устройства наследуются через EXTENDS и добавляют свою логику.
+*)
+VAR_INPUT
+    Enable : BOOL := TRUE;
+END_VAR
+VAR_OUTPUT
+    Ready     : BOOL;
+    Fault     : BOOL;
+    StateWord : DWORD;
+END_VAR
+VAR_PROTECTED
+    protected_enable     : BOOL;
+    protected_fault      : BOOL;
+    protected_fault_code : WORD;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+protected_enable := Enable;
+Ready := protected_enable AND NOT protected_fault;
+Fault := protected_fault;
+StateWord := GetState();

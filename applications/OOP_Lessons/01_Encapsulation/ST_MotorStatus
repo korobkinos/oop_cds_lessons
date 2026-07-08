@@ -1,0 +1,9 @@
+TYPE ST_MotorStatus :
+STRUCT
+    Enable       : BOOL;
+    Running      : BOOL;
+    Fault        : BOOL;
+    SpeedPercent : REAL;
+    LastCommand  : E_MotorCommand;
+END_STRUCT
+END_TYPE

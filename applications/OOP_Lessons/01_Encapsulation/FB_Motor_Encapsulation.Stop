@@ -1,0 +1,14 @@
+METHOD Stop : BOOL
+(*
+    Публичный метод останова.
+    Останов разрешен всегда, даже если объект находится в аварии.
+*)
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+command := E_MotorCommand.Stop;
+stop_request := TRUE;
+start_request := FALSE;
+Stop := TRUE;

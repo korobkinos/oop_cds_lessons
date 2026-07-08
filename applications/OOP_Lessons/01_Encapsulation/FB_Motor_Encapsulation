@@ -1,0 +1,36 @@
+FUNCTION_BLOCK FB_Motor_Encapsulation
+(*
+    Урок 01. Инкапсуляция.
+
+    FUNCTION_BLOCK в CODESYS обычно используют как класс:
+    - VAR_INPUT/VAR_OUTPUT - публичная часть объекта;
+    - VAR - внутреннее состояние объекта;
+    - методы - контролируемый доступ к внутреннему состоянию.
+
+    В этом примере внешний код не меняет start_request, stop_request,
+    speed_setpoint и fault_latched напрямую. Он вызывает методы Start, Stop,
+    SetSpeed и ResetFault. Так объект сам защищает свои инварианты.
+*)
+VAR_INPUT
+    Enable          : BOOL := TRUE;
+    FeedbackRunning : BOOL;
+    FeedbackFault   : BOOL;
+END_VAR
+VAR_OUTPUT
+    Running      : BOOL;
+    Fault        : BOOL;
+    SpeedPercent : REAL;
+END_VAR
+VAR
+    command        : E_MotorCommand;
+    speed_setpoint : REAL := 50.0;
+    start_request  : BOOL;
+    stop_request   : BOOL;
+    reset_request  : BOOL;
+    fault_latched  : BOOL;
+    status         : ST_MotorStatus;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+Update();

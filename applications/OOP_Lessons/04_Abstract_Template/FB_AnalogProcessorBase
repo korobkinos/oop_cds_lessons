@@ -1,0 +1,39 @@
+FUNCTION_BLOCK ABSTRACT FB_AnalogProcessorBase
+(*
+    Урок 04. Абстрактный базовый FB и шаблонный метод.
+
+    Базовый FB описывает общий цикл обработки аналогового значения:
+    1. принять вход;
+    2. проверить Enable;
+    3. вызвать Calculate;
+    4. выдать результат.
+
+    Сам алгоритм Calculate объявлен ABSTRACT и реализуется в потомках.
+*)
+VAR_INPUT
+    Enable  : BOOL := TRUE;
+    InValue : REAL;
+END_VAR
+VAR_OUTPUT
+    OutValue : REAL;
+    Valid    : BOOL;
+END_VAR
+VAR_PROTECTED
+    raw_value : REAL;
+    calc_value : REAL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+raw_value := InValue;
+
+IF NOT Enable THEN
+    Valid := FALSE;
+    OutValue := 0.0;
+    RETURN;
+END_IF
+
+Calculate();
+
+OutValue := calc_value;
+Valid := TRUE;

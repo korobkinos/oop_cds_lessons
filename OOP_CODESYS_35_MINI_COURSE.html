@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мини-курс: ООП в CODESYS 3.5</title>
+  <style>
+    :root {
+      --bg: #0e1422;
+      --panel: #151d2f;
+      --panel-2: #1d2940;
+      --text: #eef4ff;
+      --muted: #aebbd0;
+      --accent: #72e4b3;
+      --accent-2: #7bb7ff;
+      --warn: #ffd166;
+      --danger: #ff7d90;
+      --line: rgba(255,255,255,.12);
+      --code: #08111f;
+      --shadow: 0 24px 80px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(123,183,255,.20), transparent 34rem),
+        radial-gradient(circle at 80% 8%, rgba(114,228,179,.16), transparent 28rem),
+        linear-gradient(180deg, #0e1422 0%, #0b101b 100%);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.62;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 28px;
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(21,29,47,.82);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .brand {
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(114,228,179,.14), rgba(123,183,255,.10));
+    }
+
+    .brand small {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .toc { padding: 14px; }
+
+    .toc a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toc a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      text-decoration: none;
+    }
+
+    main { min-width: 0; }
+
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 48px;
+      background:
+        linear-gradient(135deg, rgba(29,41,64,.96), rgba(15,25,42,.88)),
+        linear-gradient(90deg, rgba(114,228,179,.12), rgba(123,183,255,.10));
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero h2 {
+      font-size: clamp(34px, 6vw, 72px);
+      line-height: .98;
+      letter-spacing: -.06em;
+      margin: 0 0 22px;
+    }
+
+    .hero p {
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 19px;
+      margin: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    section {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(21,29,47,.78);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+
+    h2, h3, h4 { line-height: 1.2; }
+    section h2 { font-size: 32px; margin: 0 0 18px; letter-spacing: -.03em; }
+    h3 { font-size: 22px; margin: 26px 0 10px; }
+    h4 { font-size: 17px; margin: 18px 0 8px; color: var(--accent); }
+
+    p { margin: 0 0 14px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 7px 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .card strong { color: var(--accent); }
+
+    .lesson {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(90deg, rgba(114,228,179,.11), rgba(255,255,255,.035));
+    }
+
+    .practice {
+      border-left: 4px solid var(--warn);
+      background: linear-gradient(90deg, rgba(255,209,102,.12), rgba(255,255,255,.035));
+    }
+
+    .warning {
+      border-left: 4px solid var(--danger);
+      background: linear-gradient(90deg, rgba(255,125,144,.12), rgba(255,255,255,.035));
+    }
+
+    .note {
+      border-left: 4px solid var(--accent-2);
+      background: linear-gradient(90deg, rgba(123,183,255,.12), rgba(255,255,255,.035));
+    }
+
+    code {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 7px;
+      padding: 2px 6px;
+      background: var(--code);
+      color: #dbeafe;
+      font-family: Consolas, Cascadia Mono, Menlo, monospace;
+      font-size: .94em;
+    }
+
+    pre {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: var(--code);
+      color: #dbeafe;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+    }
+
+    pre code {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      font-size: 14px;
+    }
+
+    .files {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .files a {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 12px;
+      background: rgba(8,17,31,.58);
+      font-family: Consolas, Cascadia Mono, monospace;
+      font-size: 13px;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .step {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 15px 15px 56px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #05111c;
+      background: var(--accent);
+      font-weight: 900;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 11px 12px;
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      background: rgba(114,228,179,.12);
+      color: var(--text);
+    }
+
+    td { color: var(--muted); }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 0 40px;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+      .sidebar { position: static; }
+      .hero { padding: 30px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111827; }
+      .layout { display: block; padding: 0; width: auto; }
+      .sidebar { display: none; }
+      .hero, section { box-shadow: none; border-color: #d1d5db; background: #fff; break-inside: avoid; }
+      a { color: #0645ad; text-decoration: underline; }
+      code, pre { background: #f3f4f6; color: #111827; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <small>CODESYS 3.5</small>
+        <h1>Мини-курс по ООП на Structured Text</h1>
+      </div>
+      <nav class="toc">
+        <a href="#goal">Цель курса</a>
+        <a href="#format">Формат файлов</a>
+        <a href="#plc-thinking">ООП и цикл ПЛК</a>
+        <a href="#oop-map">Карта ООП в CODESYS</a>
+        <a href="#syntax-deep">База синтаксиса</a>
+        <a href="#lesson-1">Урок 1. Инкапсуляция</a>
+        <a href="#lesson-2">Урок 2. Наследование</a>
+        <a href="#lesson-3">Урок 3. Полиморфизм</a>
+        <a href="#lesson-4">Урок 4. Абстрактные FB</a>
+        <a href="#lesson-5">Урок 5. Композиция</a>
+        <a href="#practice-plan">План практики</a>
+        <a href="#checklist">Чек-лист проектирования</a>
+        <a href="#official-links">Внешние материалы</a>
+        <a href="#glossary">Словарь</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <h2>ООП в CODESYS 3.5: подробный практический мини-курс</h2>
+        <p>
+          Этот документ связывает теорию объектно-ориентированного подхода с готовыми
+          импортируемыми примерами из <code>applications/OOP_Lessons</code>. Цель - не просто
+          прочитать про классы, наследование и интерфейсы, а открыть примеры в CODESYS,
+          понаблюдать за переменными онлайн, понять архитектурные решения и изменить
+          логику своими руками.
+        </p>
+        <div class="badge-row">
+          <span class="badge">FUNCTION_BLOCK как класс</span>
+          <span class="badge">METHOD как поведение</span>
+          <span class="badge">EXTENDS и SUPER^()</span>
+          <span class="badge">INTERFACE и IMPLEMENTS</span>
+          <span class="badge">VAR_PROTECTED</span>
+        </div>
+      </header>
+
+      <section id="goal">
+        <h2>Цель курса</h2>
+        <p>
+          После прохождения курса ты должен уверенно читать и писать объектные POU в CODESYS 3.5:
+          понимать, где хранить состояние, когда использовать метод, когда делать базовый FB,
+          когда нужен интерфейс, а когда проще собрать объект через композицию.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <strong>Что изучаем</strong>
+            <p>Инкапсуляцию, наследование, полиморфизм, интерфейсы, абстрактные FB, защищенные переменные и композицию.</p>
+          </div>
+          <div class="card">
+            <strong>На чем тренируемся</strong>
+            <p>На промышленных сущностях: мотор, насос, клапан, линия, аналоговый обработчик, команды и состояния.</p>
+          </div>
+        </div>
+        <h3>Как читать этот курс</h3>
+        <p>
+          В каждом уроке есть три слоя. Первый слой - теория: зачем вообще нужен прием ООП.
+          Второй слой - привязка к синтаксису CODESYS: какие ключевые слова используются.
+          Третий слой - практика: какие переменные поменять онлайн, какие файлы открыть и какое
+          изменение сделать самому.
+        </p>
+        <div class="card note">
+          <strong>Главная цель</strong>
+          <p>
+            Научиться проектировать свои FB не как набор случайных переменных, а как объекты
+            с понятной ответственностью: объект хранит свое состояние, сам проверяет команды,
+            сам обновляет выходы и наружу отдает минимальный интерфейс.
+          </p>
+        </div>
+      </section>
+
+      <section id="format">
+        <h2>Формат файлов в этом проекте</h2>
+        <p>
+          Примеры сделаны по образцу экспорта из <code>tmp/applications</code>. Каждый POU хранится отдельным файлом.
+          Методы лежат отдельными файлами рядом с FB и называются по схеме <code>ИмяFB.Метод</code>.
+        </p>
+        <pre><code>FUNCTION_BLOCK FB_Example
+VAR
+    internal_state : BOOL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+internal_state := TRUE;</code></pre>
+        <div class="card warning">
+          <strong>Важно про маркер</strong>
+          <p>
+            Строка <code>// === IMPLEMENTATION ===</code> оставлена в каждом POU и методе как разделитель объявления
+            и реализации. Не удаляй ее при редактировании файлов, если используешь тот же экспорт-импортный процесс.
+          </p>
+        </div>
+        <h3>Как работать с примерами</h3>
+        <div class="steps">
+          <div class="step">Импортируй папку конкретного урока в CODESYS-проект.</div>
+          <div class="step">Открой программу урока, например <code>LESSON_01_ENCAPSULATION.PRG</code>.</div>
+          <div class="step">Добавь программу в задачу или вызови ее из существующей циклической задачи.</div>
+          <div class="step">Перейди Online и меняй командные переменные: <code>CmdStart</code>, <code>CmdStop</code>, <code>SimFault</code>.</div>
+          <div class="step">Открой внутренние FB и методы, сопоставь поведение онлайн с кодом.</div>
+        </div>
+      </section>
+
+      <section id="plc-thinking">
+        <h2>ООП и циклическая модель ПЛК</h2>
+        <p>
+          В классическом программировании объект часто живет в событийной среде: пользователь нажал кнопку,
+          событие пришло, метод выполнился. В ПЛК базовая картина другая: задача выполняется циклически.
+          Каждый цикл нужно прочитать входы, обработать команды, обновить внутреннее состояние и записать выходы.
+          Поэтому хороший FB в CODESYS должен быть удобен именно для циклического вызова.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <strong>Что остается между циклами</strong>
+            <p>
+              Переменные в <code>VAR</code> и <code>VAR_PROTECTED</code> внутри экземпляра FB сохраняют значения между вызовами.
+              Именно поэтому <code>FUNCTION_BLOCK</code> подходит для мотора, клапана, регулятора, фильтра и любой другой
+              сущности с памятью.
+            </p>
+          </div>
+          <div class="card">
+            <strong>Что пересчитывается каждый цикл</strong>
+            <p>
+              Входы <code>VAR_INPUT</code> обычно назначаются при вызове FB, выходы <code>VAR_OUTPUT</code> обновляются внутри FB,
+              а одноцикловые команды после обработки лучше сбрасывать, чтобы команда не выполнялась бесконечно.
+            </p>
+          </div>
+        </div>
+        <h3>Типовой цикл объектного FB</h3>
+        <pre><code>// 1. Принять внешние входы через VAR_INPUT
+// 2. Проверить разрешения и аварии
+// 3. Обработать команды
+// 4. Обновить внутреннее состояние
+// 5. Записать VAR_OUTPUT
+// 6. Сбросить одноцикловые команды, если они хранятся внутри FB</code></pre>
+        <div class="card warning">
+          <strong>Типовая ошибка новичка</strong>
+          <p>
+            Считать метод <code>Start()</code> полной заменой циклического вызова FB. Метод может поставить команду,
+            но сам объект все равно должен вызываться каждый цикл: <code>motor(...);</code>. Без вызова FB его тело
+            не выполнится, выходы не обновятся, таймеры и фильтры не отработают.
+          </p>
+        </div>
+      </section>
+
+      <section id="oop-map">
+        <h2>Карта ООП в CODESYS 3.5</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Идея ООП</th>
+              <th>Как выглядит в CODESYS</th>
+              <th>Когда применять</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Класс</td>
+              <td><code>FUNCTION_BLOCK</code></td>
+              <td>Когда объект должен хранить состояние между циклами ПЛК.</td>
+            </tr>
+            <tr>
+              <td>Объект</td>
+              <td>Экземпляр FB: <code>motor : FB_Motor;</code></td>
+              <td>Когда нужно несколько независимых устройств одного типа.</td>
+            </tr>
+            <tr>
+              <td>Метод</td>
+              <td><code>METHOD Start : BOOL</code></td>
+              <td>Когда действие должно принадлежать объекту и использовать его внутренние данные.</td>
+            </tr>
+            <tr>
+              <td>Инкапсуляция</td>
+              <td><code>VAR</code>, <code>PRIVATE METHOD</code>, публичные методы чтения/команд</td>
+              <td>Чтобы внешний код не ломал внутреннее состояние объекта прямыми присваиваниями.</td>
+            </tr>
+            <tr>
+              <td>Наследование</td>
+              <td><code>FUNCTION_BLOCK Child EXTENDS Parent</code></td>
+              <td>Когда несколько объектов действительно являются частными случаями одного базового типа.</td>
+            </tr>
+            <tr>
+              <td>Полиморфизм</td>
+              <td><code>INTERFACE</code>, <code>IMPLEMENTS</code>, вызов через интерфейс</td>
+              <td>Когда один алгоритм должен работать с разными реализациями.</td>
+            </tr>
+            <tr>
+              <td>Композиция</td>
+              <td>FB содержит другие FB в своем <code>VAR</code></td>
+              <td>Когда объект состоит из других объектов, но не является их подтипом.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="syntax-deep">
+        <h2>База синтаксиса CODESYS ООП</h2>
+        <p>
+          Ниже - практический минимум синтаксиса, который нужен для понимания уроков. Это не замена официальной
+          документации, но удобная карта перед чтением кода.
+        </p>
+        <h3>PROGRAM, FUNCTION или FUNCTION_BLOCK</h3>
+        <p>
+          В CODESYS есть несколько видов POU, и для ООП важно выбрать правильный. Не каждый кусок кода нужно делать FB.
+          FB полезен тогда, когда нужна память объекта. Если памяти нет, часто достаточно функции.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>POU</th>
+              <th>Есть память между вызовами</th>
+              <th>Типовое применение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>PROGRAM</code></td>
+              <td>Да, но обычно это верхний уровень приложения.</td>
+              <td>Главная программа, сценарий урока, связывание объектов между собой.</td>
+            </tr>
+            <tr>
+              <td><code>FUNCTION</code></td>
+              <td>Нет, функция должна зависеть только от входов.</td>
+              <td>Математика, преобразование типов, чистый расчет без внутреннего состояния.</td>
+            </tr>
+            <tr>
+              <td><code>FUNCTION_BLOCK</code></td>
+              <td>Да, каждый экземпляр хранит свое состояние.</td>
+              <td>Мотор, клапан, фильтр, регулятор, защита, менеджер обмена, линия.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>FUNCTION_BLOCK как объект с памятью</h3>
+        <p>
+          Официальная документация CODESYS описывает FB как POU, который вызывается через экземпляр. Важное отличие от
+          <code>FUNCTION</code>: внутренние и выходные переменные FB сохраняют значения после выполнения до следующего вызова.
+          Поэтому два экземпляра одного FB имеют один и тот же код, но разную память.
+        </p>
+        <pre><code>PROGRAM PLC_PRG
+VAR
+    motor_1 : FB_Motor_Encapsulation;
+    motor_2 : FB_Motor_Encapsulation;
+END_VAR
+
+motor_1(Enable := TRUE, FeedbackRunning := FALSE, FeedbackFault := FALSE);
+motor_2(Enable := TRUE, FeedbackRunning := FALSE, FeedbackFault := FALSE);</code></pre>
+        <p>
+          В этом примере <code>motor_1</code> и <code>motor_2</code> не делят внутренние флаги. Если авария защелкнулась
+          в <code>motor_1</code>, она не появится в <code>motor_2</code>, пока его собственная логика ее не установит.
+        </p>
+        <h3>METHOD как действие объекта</h3>
+        <p>
+          Метод подчинен FB или программе. Он может читать и менять переменные своего FB. Это удобно для команд:
+          <code>Start()</code>, <code>Stop()</code>, <code>ResetFault()</code>, <code>SetSpeed()</code>. Метод может вернуть результат,
+          например <code>BOOL</code>, чтобы вызывающий код понял, принята команда или отклонена.
+        </p>
+        <pre><code>METHOD Start : BOOL
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+IF Enable AND NOT fault_latched THEN
+    start_request := TRUE;
+    Start := TRUE;
+ELSE
+    Start := FALSE;
+END_IF</code></pre>
+        <h3>PROPERTY как контролируемый доступ к данным</h3>
+        <p>
+          В CODESYS есть отдельный объект <code>PROPERTY</code>. Свойство выглядит снаружи как переменная, но внутри
+          выполняет код аксессоров <code>Get</code> и <code>Set</code>. Это еще один способ инкапсуляции. Например,
+          можно разрешить читать скорость как обычное поле, но при записи ограничивать диапазон.
+        </p>
+        <pre><code>// Идея свойства SpeedPercent : REAL
+// Get возвращает внутреннее значение speed_setpoint
+SpeedPercent := speed_setpoint;
+
+// Set принимает новое значение и ограничивает его
+IF SpeedPercent &lt; 0.0 THEN
+    speed_setpoint := 0.0;
+ELSIF SpeedPercent &gt; 100.0 THEN
+    speed_setpoint := 100.0;
+ELSE
+    speed_setpoint := SpeedPercent;
+END_IF</code></pre>
+        <div class="card note">
+          <strong>Метод или свойство</strong>
+          <p>
+            Если действие звучит как команда, используй метод: <code>Start()</code>, <code>ResetFault()</code>,
+            <code>SaveSettings()</code>. Если это контролируемое чтение или запись значения, можно использовать свойство:
+            <code>SpeedPercent</code>, <code>Mode</code>, <code>SetPoint</code>. В учебных POU курса основной акцент сделан
+            на методах, потому что они проще импортируются и понятнее при первом изучении.
+          </p>
+        </div>
+        <h3>Области видимости</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Ключевое слово</th>
+              <th>Смысл</th>
+              <th>Практический пример</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>PUBLIC</code> или без слова</td>
+              <td>Метод можно вызвать снаружи.</td>
+              <td><code>motor.Start()</code>, <code>pump.ClearFault()</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PRIVATE</code></td>
+              <td>Метод доступен только внутри своего POU.</td>
+              <td><code>Update()</code> внутри <code>FB_Motor_Encapsulation</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PROTECTED</code></td>
+              <td>Доступен базовому FB и потомкам.</td>
+              <td>Подходит для методов, которые должны переиспользоваться в наследниках.</td>
+            </tr>
+            <tr>
+              <td><code>INTERNAL</code></td>
+              <td>Ограничение на уровень пространства имен или библиотеки.</td>
+              <td>Чаще полезно в библиотеках, а не в маленьких учебных проектах.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Интерфейсная переменная - это ссылка</h3>
+        <p>
+          В CODESYS переменная типа интерфейса ведет себя как ссылка на экземпляр FB, который реализует этот интерфейс.
+          Пока ей ничего не присвоено, она не указывает на объект. После присваивания можно вызывать методы интерфейса.
+        </p>
+        <pre><code>VAR
+    unit : I_ProcessUnit;
+    motor : FB_PolyMotor;
+END_VAR
+
+motor();
+unit := motor;
+unit.SetCommand(Command := 1);</code></pre>
+        <div class="card warning">
+          <strong>Не путай интерфейс и базовый FB</strong>
+          <p>
+            Базовый FB может содержать данные и реализацию. Интерфейс не хранит состояние и не содержит реализации методов.
+            Интерфейс задает контракт: какие методы должны быть у объекта. Реализацию пишет каждый FB, который делает
+            <code>IMPLEMENTS</code>.
+          </p>
+        </div>
+      </section>
+
+      <section id="lesson-1">
+        <h2>Урок 1. Инкапсуляция</h2>
+        <p>
+          Инкапсуляция - это способ спрятать внутреннее состояние объекта и дать наружу только безопасные операции.
+          В CODESYS состояние обычно хранится в <code>VAR</code> внутри <code>FUNCTION_BLOCK</code>, а внешний код управляет
+          объектом через методы.
+        </p>
+        <div class="card lesson">
+          <strong>Главная мысль</strong>
+          <p>Не давай внешней программе напрямую менять критичные флаги. Пусть она вызывает <code>Start()</code>, <code>Stop()</code>, <code>ResetFault()</code>, а FB сам решает, можно ли выполнить команду.</p>
+        </div>
+        <h3>Разбор примера</h3>
+        <p>
+          В файле <code>FB_Motor_Encapsulation</code> входы <code>Enable</code>, <code>FeedbackRunning</code> и
+          <code>FeedbackFault</code> приходят снаружи. Выходы <code>Running</code>, <code>Fault</code> и
+          <code>SpeedPercent</code> доступны внешней программе для наблюдения и дальнейшей логики. Внутренние переменные
+          <code>command</code>, <code>speed_setpoint</code>, <code>start_request</code>, <code>stop_request</code> и
+          <code>fault_latched</code> спрятаны внутри FB.
+        </p>
+        <p>
+          Метод <code>SetSpeed</code> показывает типичный прием инкапсуляции: внешний код передает желаемое значение,
+          но объект сам ограничивает его диапазоном 0..100 %. Если разрешить внешней программе писать
+          <code>speed_setpoint</code> напрямую, то туда легко попадет 150 %, -20 % или другое некорректное значение.
+        </p>
+        <pre><code>IF CmdStart THEN
+    LastMethodResult := motor.SetSpeed(Percent := NewSpeed);
+    LastMethodResult := motor.Start();
+END_IF
+
+motor(
+    Enable := TRUE,
+    FeedbackRunning := SimFeedbackRunning,
+    FeedbackFault := SimFeedbackFault
+);</code></pre>
+        <h3>Открой файлы</h3>
+        <div class="files">
+          <a href="applications/OOP_Lessons/01_Encapsulation/LESSON_01_ENCAPSULATION.PRG">applications/OOP_Lessons/01_Encapsulation/LESSON_01_ENCAPSULATION.PRG</a>
+          <a href="applications/OOP_Lessons/01_Encapsulation/FB_Motor_Encapsulation">applications/OOP_Lessons/01_Encapsulation/FB_Motor_Encapsulation</a>
+          <a href="applications/OOP_Lessons/01_Encapsulation/FB_Motor_Encapsulation.Start">applications/OOP_Lessons/01_Encapsulation/FB_Motor_Encapsulation.Start</a>
+          <a href="applications/OOP_Lessons/01_Encapsulation/FB_Motor_Encapsulation.Update">applications/OOP_Lessons/01_Encapsulation/FB_Motor_Encapsulation.Update</a>
+        </div>
+        <h3>Практика</h3>
+        <div class="card practice">
+          <p>Запусти урок онлайн. Установи <code>CmdStart := TRUE</code> на один цикл, затем измени <code>NewSpeed</code>. Проверь, что значение скорости ограничивается методом <code>SetSpeed</code>. Потом установи <code>SimFeedbackFault := TRUE</code> и убедись, что авария защелкивается.</p>
+        </div>
+        <h3>Дополнительные задания</h3>
+        <div class="steps">
+          <div class="step">Добавь метод <code>IsReady : BOOL</code>, который возвращает <code>Enable AND NOT Fault</code>.</div>
+          <div class="step">Добавь счетчик успешных запусков внутри <code>VAR</code> и метод <code>GetStartCount</code>.</div>
+          <div class="step">Измени <code>Start()</code> так, чтобы он возвращал <code>FALSE</code>, если скорость равна 0.</div>
+        </div>
+      </section>
+
+      <section id="lesson-2">
+        <h2>Урок 2. Наследование</h2>
+        <p>
+          Наследование позволяет вынести общую логику в базовый FB и расширять ее в потомках. В CODESYS это делается через
+          <code>EXTENDS</code>. Потомок получает переменные, методы и поведение базового FB.
+        </p>
+        <p>
+          В этом уроке <code>FB_DeviceBase</code> задает общий слой для устройств: разрешение работы, флаг аварии,
+          код аварии, готовность и кодирование состояния в <code>DWORD</code>. <code>FB_MotorDevice</code> и
+          <code>FB_PumpDevice</code> наследуют этот слой и добавляют свою прикладную логику.
+        </p>
+        <pre><code>FUNCTION_BLOCK FB_MotorDevice EXTENDS FB_DeviceBase
+VAR_INPUT
+    CommandStart  : BOOL;
+    CommandStop   : BOOL;
+    SpeedSetpoint : REAL := 50.0;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+SUPER^();</code></pre>
+        <div class="card lesson">
+          <strong>Что дает <code>SUPER^()</code></strong>
+          <p>Вызов <code>SUPER^()</code> запускает тело базового FB. В примере базовый FB обновляет <code>Ready</code>, <code>Fault</code> и <code>StateWord</code>, а потомок добавляет конкретную логику мотора или насоса.</p>
+        </div>
+        <h3>Что находится в базовом FB</h3>
+        <p>
+          Базовый FB должен содержать только то, что действительно общее для всех потомков. Если в базовый класс положить
+          слишком много деталей, потомки начнут зависеть от лишней логики. В промышленном проекте в базу обычно хорошо
+          ложатся <code>Enable</code>, <code>Fault</code>, <code>Ready</code>, диагностика, общий метод сброса аварии,
+          общий метод получения состояния.
+        </p>
+        <h3>Когда наследование вредно</h3>
+        <div class="card warning">
+          <p>
+            Не используй <code>EXTENDS</code> только ради того, чтобы получить доступ к нескольким переменным.
+            Если объект просто использует другой объект, лучше композиция. Наследование должно отвечать на фразу
+            "X является разновидностью Y". Мотор и насос могут быть разновидностями устройства. Линия не является
+            мотором, поэтому для линии наследование от мотора было бы ошибкой.
+          </p>
+        </div>
+        <h3>Открой файлы</h3>
+        <div class="files">
+          <a href="applications/OOP_Lessons/02_Inheritance/LESSON_02_INHERITANCE.PRG">applications/OOP_Lessons/02_Inheritance/LESSON_02_INHERITANCE.PRG</a>
+          <a href="applications/OOP_Lessons/02_Inheritance/FB_DeviceBase">applications/OOP_Lessons/02_Inheritance/FB_DeviceBase</a>
+          <a href="applications/OOP_Lessons/02_Inheritance/FB_MotorDevice">applications/OOP_Lessons/02_Inheritance/FB_MotorDevice</a>
+          <a href="applications/OOP_Lessons/02_Inheritance/FB_PumpDevice">applications/OOP_Lessons/02_Inheritance/FB_PumpDevice</a>
+        </div>
+        <h3>Практика</h3>
+        <div class="card practice">
+          <p>Установи <code>DryRun := TRUE</code>. Насос вызовет унаследованный метод <code>SetFault(FaultCode := 200)</code>. Затем сними <code>DryRun</code>, установи <code>ResetAll := TRUE</code> и проверь, что оба объекта используют один и тот же унаследованный <code>ClearFault()</code>.</p>
+        </div>
+        <h3>Дополнительные задания</h3>
+        <div class="steps">
+          <div class="step">Создай <code>FB_FanDevice EXTENDS FB_DeviceBase</code> с выходом <code>Running</code>.</div>
+          <div class="step">Добавь в базовый FB метод <code>IsReady : BOOL</code> и используй его в моторе, насосе и вентиляторе.</div>
+          <div class="step">Добавь в <code>StateWord</code> отдельный бит для режима обслуживания.</div>
+        </div>
+      </section>
+
+      <section id="lesson-3">
+        <h2>Урок 3. Полиморфизм через интерфейс</h2>
+        <p>
+          Полиморфизм нужен, когда один управляющий код должен работать с разными объектами одинаково. В CODESYS для этого
+          удобно использовать <code>INTERFACE</code> и <code>IMPLEMENTS</code>.
+        </p>
+        <p>
+          В уроке есть интерфейс <code>I_ProcessUnit</code>. Он требует четыре метода: <code>SetCommand</code>,
+          <code>Cyclic</code>, <code>GetState</code>, <code>GetName</code>. Мотор и клапан реализуют одинаковый набор методов,
+          но внутри выполняют разные действия. Для общего управляющего цикла это не важно: он видит только интерфейс.
+        </p>
+        <pre><code>units[1] := motor;
+units[2] := valve;
+
+FOR i := 1 TO 2 DO
+    LastResult := units[i].SetCommand(Command := 1);
+    LastResult := units[i].Cyclic();
+    UnitState[i] := units[i].GetState();
+END_FOR</code></pre>
+        <div class="card lesson">
+          <strong>Смысл интерфейса</strong>
+          <p><code>I_ProcessUnit</code> не говорит, как именно работает мотор или клапан. Он говорит только, какие методы обязан иметь объект: <code>SetCommand</code>, <code>Cyclic</code>, <code>GetState</code>, <code>GetName</code>.</p>
+        </div>
+        <h3>Почему это называется полиморфизмом</h3>
+        <p>
+          В строке <code>units[i].SetCommand(Command := 1)</code> код не знает, мотор это или клапан. Если в ячейке
+          массива лежит <code>FB_PolyMotor</code>, будет вызван метод мотора. Если лежит <code>FB_PolyValve</code>, будет
+          вызван метод клапана. Один и тот же вызов имеет разное поведение в зависимости от реального объекта.
+        </p>
+        <h3>Цена интерфейсов</h3>
+        <p>
+          Интерфейсы делают архитектуру гибкой, но требуют дисциплины. Если ты добавишь новый метод в интерфейс,
+          все FB, которые его реализуют, должны получить реализацию этого метода. В больших проектах это хорошо:
+          компилятор заставит привести все реализации к одному контракту.
+        </p>
+        <h3>Открой файлы</h3>
+        <div class="files">
+          <a href="applications/OOP_Lessons/03_Polymorphism_Interface/LESSON_03_POLYMORPHISM.PRG">applications/OOP_Lessons/03_Polymorphism_Interface/LESSON_03_POLYMORPHISM.PRG</a>
+          <a href="applications/OOP_Lessons/03_Polymorphism_Interface/I_ProcessUnit">applications/OOP_Lessons/03_Polymorphism_Interface/I_ProcessUnit</a>
+          <a href="applications/OOP_Lessons/03_Polymorphism_Interface/FB_PolyMotor">applications/OOP_Lessons/03_Polymorphism_Interface/FB_PolyMotor</a>
+          <a href="applications/OOP_Lessons/03_Polymorphism_Interface/FB_PolyValve">applications/OOP_Lessons/03_Polymorphism_Interface/FB_PolyValve</a>
+        </div>
+        <h3>Практика</h3>
+        <div class="card practice">
+          <p>Запусти <code>CommandStartAll</code>. Один и тот же цикл вызовет команду у мотора и клапана. Потом добавь третий FB, например <code>FB_PolyPump</code>, реализуй тот же интерфейс и добавь его в массив.</p>
+        </div>
+        <h3>Дополнительные задания</h3>
+        <div class="steps">
+          <div class="step">Добавь метод <code>GetAlarm : BOOL</code> в интерфейс и реализуй его в моторе и клапане.</div>
+          <div class="step">Создай <code>FB_PolyPump IMPLEMENTS I_ProcessUnit</code> и добавь его в массив <code>units</code>.</div>
+          <div class="step">Сделай отдельную команду <code>3</code> для сброса состояния и реализуй ее по-разному в моторе и клапане.</div>
+        </div>
+      </section>
+
+      <section id="lesson-4">
+        <h2>Урок 4. Абстрактный базовый FB и шаблонный метод</h2>
+        <p>
+          Абстрактный FB полезен, когда базовый объект не должен создаваться сам по себе, но задает общий алгоритм для потомков.
+          В примере <code>FB_AnalogProcessorBase</code> содержит общий цикл обработки, а метод <code>Calculate</code> объявлен абстрактным.
+        </p>
+        <p>
+          Такой прием часто называют шаблонным методом. Базовый FB задает скелет алгоритма: принять вход, проверить
+          <code>Enable</code>, вызвать расчет, выдать результат. Потомки меняют только шаг расчета. Поэтому фильтр и
+          ограничитель выглядят одинаково снаружи, но считают по-разному внутри.
+        </p>
+        <pre><code>FUNCTION_BLOCK ABSTRACT FB_AnalogProcessorBase
+VAR_PROTECTED
+    raw_value : REAL;
+    calc_value : REAL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+raw_value := InValue;
+Calculate();
+OutValue := calc_value;</code></pre>
+        <div class="card lesson">
+          <strong>VAR_PROTECTED</strong>
+          <p><code>VAR_PROTECTED</code> доступен базовому FB и его потомкам, но не должен использоваться как публичный интерфейс для внешней программы.</p>
+        </div>
+        <h3>Почему <code>Calculate</code> абстрактный</h3>
+        <p>
+          Если базовый FB не знает, какой именно алгоритм нужен, он не должен притворяться, что знает. Абстрактный метод
+          заставляет каждого потомка явно написать свою реализацию. <code>FB_LowPassFilter</code> делает сглаживание,
+          а <code>FB_LimiterFilter</code> делает ограничение диапазона.
+        </p>
+        <h3>Где пригодится этот шаблон</h3>
+        <div class="grid">
+          <div class="card"><strong>Аналоговые сигналы</strong><p>Общий цикл проверки датчика, разные алгоритмы фильтрации и масштабирования.</p></div>
+          <div class="card"><strong>Регуляторы</strong><p>Общий режим Auto/Manual, разные алгоритмы PID, двухпозиционного или каскадного управления.</p></div>
+          <div class="card"><strong>Защиты</strong><p>Общая задержка и квитирование, разные условия срабатывания.</p></div>
+          <div class="card"><strong>Диагностика</strong><p>Общая упаковка состояния, разные источники ошибок.</p></div>
+        </div>
+        <h3>Открой файлы</h3>
+        <div class="files">
+          <a href="applications/OOP_Lessons/04_Abstract_Template/LESSON_04_ABSTRACT_TEMPLATE.PRG">applications/OOP_Lessons/04_Abstract_Template/LESSON_04_ABSTRACT_TEMPLATE.PRG</a>
+          <a href="applications/OOP_Lessons/04_Abstract_Template/FB_AnalogProcessorBase">applications/OOP_Lessons/04_Abstract_Template/FB_AnalogProcessorBase</a>
+          <a href="applications/OOP_Lessons/04_Abstract_Template/FB_LowPassFilter.Calculate">applications/OOP_Lessons/04_Abstract_Template/FB_LowPassFilter.Calculate</a>
+          <a href="applications/OOP_Lessons/04_Abstract_Template/FB_LimiterFilter.Calculate">applications/OOP_Lessons/04_Abstract_Template/FB_LimiterFilter.Calculate</a>
+        </div>
+        <h3>Практика</h3>
+        <div class="card practice">
+          <p>Меняй <code>AnalogInput</code> онлайн. Сравни <code>Filtered</code> и <code>Limited</code>. Затем создай третий потомок, например <code>FB_DeadbandFilter</code>, который пропускает изменения только больше заданной зоны нечувствительности.</p>
+        </div>
+        <h3>Дополнительные задания</h3>
+        <div class="steps">
+          <div class="step">Создай <code>FB_OffsetFilter EXTENDS FB_AnalogProcessorBase</code>, который прибавляет смещение.</div>
+          <div class="step">Добавь в базовый FB выход <code>Error</code>, если вход невалиден по твоему условию.</div>
+          <div class="step">Сравни, где лучше хранить настройки: в <code>VAR_INPUT</code> или во внутренней структуре настроек.</div>
+        </div>
+      </section>
+
+      <section id="lesson-5">
+        <h2>Урок 5. Композиция</h2>
+        <p>
+          Композиция часто важнее наследования. Если объект не является разновидностью другого объекта, а состоит из него,
+          используй внутренние экземпляры FB в <code>VAR</code>. Линия не является мотором и не является клапаном. Линия состоит
+          из мотора и клапана.
+        </p>
+        <p>
+          В примере <code>FB_ConveyorLine</code> владеет двумя внутренними объектами: <code>FB_LineMotor</code> и
+          <code>FB_LineValve</code>. Внешняя программа не командует мотором и клапаном напрямую. Она дает команду линии,
+          а линия сама решает, когда открыть клапан, когда запустить мотор и как остановиться при аварии.
+        </p>
+        <pre><code>VAR
+    motor : FB_LineMotor;
+    valve : FB_LineValve;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+UpdateSequence();
+motor(Enable := Enable, Start := start_motor, Stop := stop_motor);
+valve(Enable := Enable, Open := open_valve, Close := close_valve);</code></pre>
+        <div class="card lesson">
+          <strong>Когда выбирать композицию</strong>
+          <p>Если отношение звучит как "состоит из", "имеет внутри", "управляет несколькими", выбирай композицию. Если отношение звучит как "является частным случаем", можно рассмотреть наследование.</p>
+        </div>
+        <h3>Композиция как способ скрыть сложность</h3>
+        <p>
+          Хороший составной FB уменьшает количество связей в программе. Вместо того чтобы главная программа знала все
+          детали запуска линии, она работает с несколькими входами: <code>StartCmd</code>, <code>StopCmd</code>, <code>ResetCmd</code>,
+          <code>FaultIn</code>. Все детали последовательности лежат внутри <code>UpdateSequence</code>.
+        </p>
+        <h3>Типовая структура составного объекта</h3>
+        <pre><code>FUNCTION_BLOCK FB_Line
+VAR_INPUT
+    StartCmd : BOOL;
+    StopCmd  : BOOL;
+END_VAR
+VAR_OUTPUT
+    Running : BOOL;
+END_VAR
+VAR
+    motor : FB_Motor;
+    valve : FB_Valve;
+    mode  : E_LineMode;
+END_VAR</code></pre>
+        <h3>Открой файлы</h3>
+        <div class="files">
+          <a href="applications/OOP_Lessons/05_Composition/LESSON_05_COMPOSITION.PRG">applications/OOP_Lessons/05_Composition/LESSON_05_COMPOSITION.PRG</a>
+          <a href="applications/OOP_Lessons/05_Composition/FB_ConveyorLine">applications/OOP_Lessons/05_Composition/FB_ConveyorLine</a>
+          <a href="applications/OOP_Lessons/05_Composition/FB_ConveyorLine.UpdateSequence">applications/OOP_Lessons/05_Composition/FB_ConveyorLine.UpdateSequence</a>
+          <a href="applications/OOP_Lessons/05_Composition/FB_LineMotor">applications/OOP_Lessons/05_Composition/FB_LineMotor</a>
+          <a href="applications/OOP_Lessons/05_Composition/FB_LineValve">applications/OOP_Lessons/05_Composition/FB_LineValve</a>
+        </div>
+        <h3>Практика</h3>
+        <div class="card practice">
+          <p>Запусти <code>CmdStart</code>. Проверь последовательность: клапан открывается, затем запускается мотор. Потом добавь новый внутренний объект, например датчик готовности, и запрети запуск линии без него.</p>
+        </div>
+        <h3>Дополнительные задания</h3>
+        <div class="steps">
+          <div class="step">Добавь таймер задержки между открытием клапана и запуском мотора.</div>
+          <div class="step">Добавь вход <code>ValveOpenFeedback</code> и запускай мотор только по реальному подтверждению.</div>
+          <div class="step">Добавь счетчик аварий линии и метод <code>GetFaultCount</code>.</div>
+        </div>
+      </section>
+
+      <section id="practice-plan">
+        <h2>План практики на 5 занятий</h2>
+        <div class="steps">
+          <div class="step">День 1: импортируй урок 1, запусти мотор, сломай его аварией, исправь через метод сброса.</div>
+          <div class="step">День 2: импортируй урок 2, добавь новый потомок <code>FB_FanDevice</code>, использующий <code>FB_DeviceBase</code>.</div>
+          <div class="step">День 3: импортируй урок 3, добавь третий объект в интерфейсный массив и проверь общий цикл.</div>
+          <div class="step">День 4: импортируй урок 4, напиши новый алгоритм обработки аналогового сигнала через <code>Calculate</code>.</div>
+          <div class="step">День 5: импортируй урок 5, расширь линию блокировкой, таймером или дополнительным устройством.</div>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2>Чек-лист проектирования FB</h2>
+        <div class="grid">
+          <div class="card">
+            <strong>Перед созданием FB</strong>
+            <ul>
+              <li>Есть ли у объекта состояние между циклами?</li>
+              <li>Какие команды должны быть публичными?</li>
+              <li>Какие данные нельзя менять напрямую снаружи?</li>
+              <li>Нужны ли методы чтения состояния?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Перед наследованием</strong>
+            <ul>
+              <li>Потомок действительно является разновидностью базового объекта?</li>
+              <li>Общая логика не станет слишком сложной?</li>
+              <li>Нужен ли доступ потомка к данным через <code>VAR_PROTECTED</code>?</li>
+              <li>Не проще ли использовать композицию?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Перед интерфейсом</strong>
+            <ul>
+              <li>Будет ли общий алгоритм работать с разными типами?</li>
+              <li>Можно ли описать минимальный набор методов?</li>
+              <li>Не попали ли в интерфейс детали конкретного устройства?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Перед композицией</strong>
+            <ul>
+              <li>Объект действительно состоит из других объектов?</li>
+              <li>Кто владеет последовательностью работы?</li>
+              <li>Какие внутренние FB нужно скрыть от внешней программы?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="official-links">
+        <h2>Внешние материалы и документация</h2>
+        <p>
+          Ниже ссылки на официальную справку CODESYS. В курс не скопированы большие фрагменты документации целиком:
+          здесь дано практическое объяснение и учебные примеры, а по ссылкам можно проверить точный синтаксис и детали среды.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <strong>Function Block</strong>
+            <p>Официальное описание FB, экземпляров, вызова FB и сохранения внутренних переменных между вызовами.</p>
+            <p><a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_obj_function_block.html">CODESYS Help: Object Function Block</a></p>
+          </div>
+          <div class="card">
+            <strong>Method</strong>
+            <p>Синтаксис методов, входные и выходные параметры, модификаторы доступа, вызов методов и специальные методы FB.</p>
+            <p><a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_obj_method.html">CODESYS Help: Object Method</a></p>
+          </div>
+          <div class="card">
+            <strong>Interface</strong>
+            <p>Что такое интерфейс, почему в нем нет реализации, как FB реализует методы интерфейса.</p>
+            <p><a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_obj_interface.html">CODESYS Help: Object Interface</a></p>
+          </div>
+          <div class="card">
+            <strong>Implementing Interface</strong>
+            <p>Как работает <code>IMPLEMENTS</code>, интерфейсные переменные и обновление реализаций при изменении интерфейса.</p>
+            <p><a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_implementing_interface.html">CODESYS Help: Implementation of an Interface</a></p>
+          </div>
+          <div class="card">
+            <strong>Extending Function Block</strong>
+            <p>Как работает <code>EXTENDS</code>, переопределение методов, <code>SUPER</code> и ограничение на множественное наследование FB.</p>
+            <p><a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_extending_function_block.html">CODESYS Help: Extension of a Function Block</a></p>
+          </div>
+          <div class="card">
+            <strong>Property</strong>
+            <p>Свойства <code>PROPERTY</code> с аксессорами <code>Get</code> и <code>Set</code> как еще один способ инкапсуляции данных.</p>
+            <p><a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_obj_property.html">CODESYS Help: Object Property</a></p>
+          </div>
+        </div>
+        <div class="card note">
+          <strong>Что читать дальше</strong>
+          <p>
+            После этих 5 уроков логичное продолжение - свойства <code>PROPERTY</code>, специальные методы
+            <code>FB_Init</code>/<code>FB_Reinit</code>/<code>FB_Exit</code>, интерфейсы с несколькими реализациями в библиотеках,
+            а также проектирование GVL и RETAIN-структур для настроек объектов.
+          </p>
+        </div>
+      </section>
+
+      <section id="glossary">
+        <h2>Словарь CODESYS ООП</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th><code>FUNCTION_BLOCK</code></th>
+              <td>Главный строительный блок ООП в CODESYS. Хранит состояние и поведение.</td>
+            </tr>
+            <tr>
+              <th><code>METHOD</code></th>
+              <td>Функция, принадлежащая FB, интерфейсу или другому POU. Имеет доступ к данным своего объекта.</td>
+            </tr>
+            <tr>
+              <th><code>PRIVATE</code></th>
+              <td>Метод доступен только внутри объекта. Подходит для внутренней реализации.</td>
+            </tr>
+            <tr>
+              <th><code>ABSTRACT</code></th>
+              <td>Объявляет базовый объект или метод без полной самостоятельной реализации.</td>
+            </tr>
+            <tr>
+              <th><code>EXTENDS</code></th>
+              <td>Наследование одного FB от другого.</td>
+            </tr>
+            <tr>
+              <th><code>IMPLEMENTS</code></th>
+              <td>FB реализует контракт интерфейса.</td>
+            </tr>
+            <tr>
+              <th><code>INTERFACE</code></th>
+              <td>Описание набора методов без привязки к конкретной реализации.</td>
+            </tr>
+            <tr>
+              <th><code>SUPER^()</code></th>
+              <td>Вызов реализации базового FB из потомка.</td>
+            </tr>
+            <tr>
+              <th><code>THIS^</code></th>
+              <td>Ссылка на текущий экземпляр объекта. Полезна, когда нужно явно обратиться к полю текущего FB.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card warning">
+          <strong>Практическое правило</strong>
+          <p>
+            В ПЛК код выполняется циклически. Поэтому ООП в CODESYS - это не только "классы", а еще дисциплина обновления
+            состояния каждый цикл: входы прочитать, команды обработать, выходы записать, одноцикловые команды сбросить.
+          </p>
+        </div>
+      </section>
+
+      <div class="footer">
+        Файл курса: <code>OOP_CODESYS_35_MINI_COURSE.html</code>. Примеры: <code>applications/OOP_Lessons</code>.
+      </div>
+    </main>
+  </div>
+</body>
+</html>

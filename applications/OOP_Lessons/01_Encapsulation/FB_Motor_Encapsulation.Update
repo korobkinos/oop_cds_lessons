@@ -1,0 +1,49 @@
+METHOD PRIVATE Update : BOOL
+(*
+    PRIVATE-метод - внутренняя реализация объекта.
+    Его вызывает сам FB, а не прикладная программа.
+*)
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+fault_latched := fault_latched OR FeedbackFault;
+
+IF reset_request AND NOT FeedbackFault THEN
+    fault_latched := FALSE;
+END_IF
+
+IF NOT Enable THEN
+    Running := FALSE;
+ELSIF fault_latched THEN
+    Running := FALSE;
+ELSIF stop_request THEN
+    Running := FALSE;
+ELSIF start_request THEN
+    Running := TRUE;
+END_IF
+
+IF FeedbackRunning THEN
+    Running := TRUE;
+END_IF
+
+IF Running THEN
+    SpeedPercent := speed_setpoint;
+ELSE
+    SpeedPercent := 0.0;
+END_IF
+
+Fault := fault_latched;
+
+status.Enable := Enable;
+status.Running := Running;
+status.Fault := Fault;
+status.SpeedPercent := SpeedPercent;
+status.LastCommand := command;
+
+start_request := FALSE;
+stop_request := FALSE;
+reset_request := FALSE;
+
+Update := TRUE;

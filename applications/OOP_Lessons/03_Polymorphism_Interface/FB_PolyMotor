@@ -1,0 +1,18 @@
+FUNCTION_BLOCK FB_PolyMotor IMPLEMENTS I_ProcessUnit
+(*
+    Реализация интерфейса I_ProcessUnit для мотора.
+    Важно: у FB_PolyMotor и FB_PolyValve разные внутренние переменные,
+    но внешний код работает с ними одинаково через интерфейс.
+*)
+VAR_INPUT
+    Name : STRING(30) := 'MOTOR';
+END_VAR
+VAR
+    command : WORD;
+    running : BOOL;
+    speed   : REAL;
+END_VAR
+
+// === IMPLEMENTATION ===
+
+Cyclic();

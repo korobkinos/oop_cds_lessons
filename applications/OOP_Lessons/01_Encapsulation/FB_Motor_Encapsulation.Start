@@ -1,0 +1,19 @@
+METHOD Start : BOOL
+(*
+    Публичный метод запуска.
+    Метод проверяет условия запуска и не дает включить мотор при аварии.
+*)
+VAR_INPUT
+END_VAR
+
+// === IMPLEMENTATION ===
+
+command := E_MotorCommand.Start;
+
+IF Enable AND NOT fault_latched THEN
+    start_request := TRUE;
+    stop_request := FALSE;
+    Start := TRUE;
+ELSE
+    Start := FALSE;
+END_IF
