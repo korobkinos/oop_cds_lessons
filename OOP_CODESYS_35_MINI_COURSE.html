@@ -357,7 +357,7 @@
           <span class="badge">METHOD как поведение</span>
           <span class="badge">EXTENDS и SUPER^()</span>
           <span class="badge">INTERFACE и IMPLEMENTS</span>
-          <span class="badge">VAR_PROTECTED</span>
+          <span class="badge">Внутренние переменные VAR</span>
         </div>
       </header>
 
@@ -371,7 +371,7 @@
         <div class="grid">
           <div class="card">
             <strong>Что изучаем</strong>
-            <p>Инкапсуляцию, наследование, полиморфизм, интерфейсы, абстрактные FB, защищенные переменные и композицию.</p>
+            <p>Инкапсуляцию, наследование, полиморфизм, интерфейсы, абстрактные FB, внутренние переменные и композицию.</p>
           </div>
           <div class="card">
             <strong>На чем тренируемся</strong>
@@ -398,8 +398,8 @@
       <section id="format">
         <h2>Формат файлов в этом проекте</h2>
         <p>
-          Примеры сделаны по образцу экспорта из <code>tmp/applications</code>. Каждый POU хранится отдельным файлом.
-          Методы лежат отдельными файлами рядом с FB и называются по схеме <code>ИмяFB.Метод</code>.
+          Это исходные тексты POU, а не архив проекта CODESYS и не PLCopenXML. Каждый основной POU хранится отдельным
+          файлом. Методы лежат рядом с FB или интерфейсом и называются по схеме <code>ИмяОбъекта.Метод</code>.
         </p>
         <pre><code>FUNCTION_BLOCK FB_Example
 VAR
@@ -410,19 +410,22 @@ END_VAR
 
 internal_state := TRUE;</code></pre>
         <div class="card warning">
-          <strong>Важно про маркер</strong>
+          <strong>Важно: создавай дерево POU</strong>
           <p>
-            Строка <code>// === IMPLEMENTATION ===</code> оставлена в каждом POU и методе как разделитель объявления
-            и реализации. Не удаляй ее при редактировании файлов, если используешь тот же экспорт-импортный процесс.
+            Не импортируй файлы методов как отдельные POU. Сначала создай FB или интерфейс, затем в его контекстном меню
+            создай дочерний <code>METHOD</code> с тем же именем. Например, <code>I_ProcessUnit.SetCommand</code> должен
+            быть методом внутри <code>I_ProcessUnit</code>, а не самостоятельным объектом приложения.
           </p>
         </div>
         <h3>Как работать с примерами</h3>
         <div class="steps">
-          <div class="step">Импортируй папку конкретного урока в CODESYS-проект.</div>
-          <div class="step">Открой программу урока, например <code>LESSON_01_ENCAPSULATION.PRG</code>.</div>
-          <div class="step">Добавь программу в задачу или вызови ее из существующей циклической задачи.</div>
-          <div class="step">Перейди Online и меняй командные переменные: <code>CmdStart</code>, <code>CmdStop</code>, <code>SimFault</code>.</div>
-          <div class="step">Открой внутренние FB и методы, сопоставь поведение онлайн с кодом.</div>
+          <div class="step">Создай основные POU из файлов урока: типы, интерфейсы, FB и программу <code>LESSON_XX_...</code>.</div>
+          <div class="step">Для обычного FB-метода создай метод внутри указанного до точки FB. Для интерфейсного метода создай метод внутри интерфейса.</div>
+          <div class="step">Для POU и методов FB вставь часть до <code>// === IMPLEMENTATION ===</code> в декларацию, а часть после него - в реализацию.</div>
+          <div class="step">Для метода интерфейса вставь только декларацию: файл заканчивается на <code>END_VAR</code>, потому что интерфейсный метод реализации не содержит.</div>
+          <div class="step">В уроке 03 сначала создай методы интерфейса, затем FB с <code>IMPLEMENTS I_ProcessUnit</code>: CODESYS создаст методы-реализации автоматически. Заполни их кодом одноименных файлов FB.</div>
+          <div class="step">Добавь программу урока в циклическую задачу или вызови ее из существующей программы.</div>
+          <div class="step">Перейди Online и меняй командные переменные, затем сопоставь поведение с кодом FB и методов.</div>
         </div>
       </section>
 
@@ -438,7 +441,7 @@ internal_state := TRUE;</code></pre>
           <div class="card">
             <strong>Что остается между циклами</strong>
             <p>
-              Переменные в <code>VAR</code> и <code>VAR_PROTECTED</code> внутри экземпляра FB сохраняют значения между вызовами.
+               Переменные в <code>VAR</code> внутри экземпляра FB сохраняют значения между вызовами.
               Именно поэтому <code>FUNCTION_BLOCK</code> подходит для мотора, клапана, регулятора, фильтра и любой другой
               сущности с памятью.
             </p>
@@ -749,7 +752,7 @@ END_VAR
 SUPER^();</code></pre>
         <div class="card lesson">
           <strong>Что дает <code>SUPER^()</code></strong>
-          <p>Вызов <code>SUPER^()</code> запускает тело базового FB. В примере базовый FB обновляет <code>Ready</code>, <code>Fault</code> и <code>StateWord</code>, а потомок добавляет конкретную логику мотора или насоса.</p>
+          <p>Вызов <code>SUPER^()</code> запускает тело базового FB. К данным базового FB в потомке обращайся явно через <code>SUPER^.</code>, например <code>SUPER^.Ready</code>. В примере базовый FB обновляет <code>Ready</code>, <code>Fault</code> и <code>StateWord</code>, а потомок добавляет конкретную логику мотора или насоса.</p>
         </div>
         <h3>Что находится в базовом FB</h3>
         <p>
@@ -852,7 +855,7 @@ END_FOR</code></pre>
           ограничитель выглядят одинаково снаружи, но считают по-разному внутри.
         </p>
         <pre><code>FUNCTION_BLOCK ABSTRACT FB_AnalogProcessorBase
-VAR_PROTECTED
+VAR
     raw_value : REAL;
     calc_value : REAL;
 END_VAR
@@ -863,8 +866,8 @@ raw_value := InValue;
 Calculate();
 OutValue := calc_value;</code></pre>
         <div class="card lesson">
-          <strong>VAR_PROTECTED</strong>
-          <p><code>VAR_PROTECTED</code> доступен базовому FB и его потомкам, но не должен использоваться как публичный интерфейс для внешней программы.</p>
+          <strong>Внутренние данные базового FB</strong>
+          <p>В CODESYS 3.5 используй обычный <code>VAR</code>: переменные базового FB не являются публичным интерфейсом программы. В потомке обращайся к ним явно через <code>SUPER^.</code>, например <code>SUPER^.raw_value</code>.</p>
         </div>
         <h3>Почему <code>Calculate</code> абстрактный</h3>
         <p>
@@ -992,7 +995,7 @@ END_VAR</code></pre>
             <ul>
               <li>Потомок действительно является разновидностью базового объекта?</li>
               <li>Общая логика не станет слишком сложной?</li>
-              <li>Нужен ли доступ потомка к данным через <code>VAR_PROTECTED</code>?</li>
+              <li>Нужен ли потомку доступ к внутренним данным базового FB через <code>VAR</code>?</li>
               <li>Не проще ли использовать композицию?</li>
             </ul>
           </div>

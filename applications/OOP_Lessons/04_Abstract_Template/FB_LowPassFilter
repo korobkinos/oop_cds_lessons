@@ -6,7 +6,7 @@ FUNCTION_BLOCK FB_LowPassFilter EXTENDS FB_AnalogProcessorBase
 VAR_INPUT
     Alpha : REAL := 0.2;
 END_VAR
-VAR_PROTECTED
+VAR
     initialized : BOOL;
     alpha_limited : REAL;
 END_VAR

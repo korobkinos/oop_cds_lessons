@@ -25,7 +25,7 @@ END_VAR
         ARRAY OF I_ProcessUnit.
 
     04_Abstract_Template
-        Абстрактный базовый FB с VAR_PROTECTED и ABSTRACT-методом Calculate.
+        Абстрактный базовый FB с внутренними переменными VAR и ABSTRACT-методом Calculate.
         Потомки реализуют разный алгоритм, а общий цикл находится в базовом FB.
 
     05_Composition

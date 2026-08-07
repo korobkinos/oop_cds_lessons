@@ -17,14 +17,14 @@ END_VAR
 SUPER^();
 
 IF DryRun THEN
-    SetFault(FaultCode := 200);
+    SUPER^.SetFault(FaultCode := 200);
 END_IF
 
-Ready := protected_enable AND NOT protected_fault;
-Fault := protected_fault;
-StateWord := GetState();
+SUPER^.Ready := SUPER^.protected_enable AND NOT SUPER^.protected_fault;
+SUPER^.Fault := SUPER^.protected_fault;
+SUPER^.StateWord := SUPER^.GetState();
 
-IF NOT Ready THEN
+IF NOT SUPER^.Ready THEN
     Running := FALSE;
 ELSIF CommandRun THEN
     Running := TRUE;

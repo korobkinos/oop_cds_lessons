@@ -12,7 +12,7 @@ VAR_OUTPUT
     Running      : BOOL;
     SpeedPercent : REAL;
 END_VAR
-VAR_PROTECTED
+VAR
     limited_speed : REAL;
 END_VAR
 
@@ -28,7 +28,7 @@ ELSE
     limited_speed := SpeedSetpoint;
 END_IF
 
-IF NOT Ready THEN
+IF NOT SUPER^.Ready THEN
     Running := FALSE;
 ELSIF CommandStop THEN
     Running := FALSE;

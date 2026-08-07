@@ -14,7 +14,7 @@ VAR_OUTPUT
     Fault     : BOOL;
     StateWord : DWORD;
 END_VAR
-VAR_PROTECTED
+VAR
     protected_enable     : BOOL;
     protected_fault      : BOOL;
     protected_fault_code : WORD;

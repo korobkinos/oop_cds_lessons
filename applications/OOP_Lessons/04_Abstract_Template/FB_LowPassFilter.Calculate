@@ -13,10 +13,10 @@ ELSE
 END_IF
 
 IF NOT initialized THEN
-    calc_value := raw_value;
+    SUPER^.calc_value := SUPER^.raw_value;
     initialized := TRUE;
 ELSE
-    calc_value := calc_value + alpha_limited * (raw_value - calc_value);
+    SUPER^.calc_value := SUPER^.calc_value + alpha_limited * (SUPER^.raw_value - SUPER^.calc_value);
 END_IF
 
 Calculate := TRUE;
